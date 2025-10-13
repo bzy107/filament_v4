@@ -3,11 +3,13 @@
 namespace App\Filament\Resources\Vaccines\Tables;
 
 use App\Filament\Exports\VaccineExporter;
+use App\Filament\Imports\VaccineImporter;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ExportBulkAction;
 use Filament\Actions\ForceDeleteBulkAction;
+use Filament\Actions\ImportAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\TrashedFilter;
@@ -25,6 +27,10 @@ class VaccinesTable
             ])
             ->filters([
                 TrashedFilter::make(),
+            ])
+            ->headerActions([
+                ImportAction::make()
+                    ->importer(VaccineImporter::class)
             ])
             ->recordActions([
                 EditAction::make(),
